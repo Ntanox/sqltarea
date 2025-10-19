@@ -1,0 +1,22 @@
+@startuml
+' PlantUML simple ER diagram
+entity customers { *customer_id : int\nfirst_name\nlast_name\nemail }
+entity products { *product_id : int\nsku\nname\nunit_price }
+entity categories { *category_id : int\nname }
+entity suppliers { *supplier_id : int\nname }
+entity warehouses { *warehouse_id : int\nname }
+entity inventory { *inventory_id : int\nquantity }
+entity orders { *order_id : int\norder_date\nstatus }
+entity order_items { *order_item_id : int\nquantity\nunit_price }
+entity fact_sales { *sale_id : int\nrevenue }
+
+customers ||--o{ orders
+orders ||--o{ order_items
+products ||--o{ order_items
+products }o--|| categories
+products }o--|| suppliers
+products ||--o{ inventory
+warehouses ||--o{ inventory
+orders ||--o{ fact_sales
+products ||--o{ fact_sales
+@enduml
